@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>クラウドインフラ管理 | 証明書更新 PoC</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="module" src="../assets/aws.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner"><a class="brand" href="../">証明書更新ラボ</a><span class="simulation" lang="en">PoC / Simulation Only</span></div>
+  </header>
+  <main class="shell">
+    <div class="hero">
+      <h1>クラウドインフラ管理</h1>
+      <p class="domain"><span>対象ドメイン</span> <code>example.test</code></p>
+    </div>
+    <noscript><p class="note">このスタブを操作するには JavaScript を有効にしてください。</p></noscript>
+    <section class="card" aria-labelledby="generate-heading">
+      <h2 id="generate-heading">CSR の生成</h2>
+      <p>更新申込に使用するダミー CSR を生成します。</p>
+      <button id="generate" type="button" disabled>ダミー CSR を生成する</button>
+      <p id="csr-status" class="status" role="status"></p>
+      <div id="csr-result" class="result" hidden>
+        <a class="button secondary" id="csr-download" download="server.csr" href="../fixtures/aws/server.csr">server.csr をダウンロード</a>
+        <div class="field">
+          <label for="csr-content">CSR の内容</label>
+          <textarea id="csr-content" rows="5" readonly spellcheck="false"></textarea>
+        </div>
+        <p class="hash">SHA-256 <code id="csr-hash"></code></p>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="apply-heading">
+      <h2 id="apply-heading">証明書の検証と反映</h2>
+      <p>サーバー証明書と中間 CA 証明書をブラウザ内で検証します。</p>
+      <form id="cert-form" autocomplete="off">
+        <div class="field mode">
+          <label for="cert-mode">入力方法</label>
+          <select id="cert-mode"><option value="file">ファイル入力</option><option value="text">テキスト入力</option></select>
+        </div>
+        <fieldset data-mode="file" aria-label="証明書のファイル入力">
+          <div class="field">
+            <label for="server-file">サーバー証明書（server.crt）</label>
+            <input id="server-file" type="file" data-fixture="server" data-filename="server.crt">
+          </div>
+          <div class="field">
+            <label for="chain-file">中間 CA 証明書（chain.crt）</label>
+            <input id="chain-file" type="file" data-fixture="chain" data-filename="chain.crt">
+          </div>
+        </fieldset>
+        <fieldset data-mode="text" aria-label="証明書のテキスト入力" hidden disabled>
+          <p id="cert-paste-hint" class="hint">識別子の行の後にある末尾の改行まで含めて貼り付けてください。</p>
+          <div class="field">
+            <label for="server-text">サーバー証明書の内容</label>
+            <textarea id="server-text" rows="5" maxlength="65536" spellcheck="false" aria-describedby="cert-paste-hint" data-fixture="server" data-filename="server.crt"></textarea>
+          </div>
+          <div class="field">
+            <label for="chain-text">中間 CA 証明書の内容</label>
+            <textarea id="chain-text" rows="5" maxlength="65536" spellcheck="false" aria-describedby="cert-paste-hint" data-fixture="chain" data-filename="chain.crt"></textarea>
+          </div>
+        </fieldset>
+        <div class="actions">
+          <button class="secondary" type="submit" disabled>証明書を検証する</button>
+          <button id="apply" type="button" disabled>証明書を反映する</button>
+        </div>
+        <p class="status" role="status"></p>
+        <ul class="checks" aria-label="証明書の照合結果"></ul>
+      </form>
+      <div id="apply-result" class="result complete" tabindex="-1" aria-labelledby="applied-heading" role="region" hidden>
+        <h3 id="applied-heading">反映シミュレーション完了</h3>
+        <dl><dt>対象ドメイン</dt><dd><code>example.test</code></dd><dt>入力経路</dt><dd id="apply-source"></dd></dl>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

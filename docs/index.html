@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>SSL サーバー証明書更新 PoC</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner"><span class="brand">証明書更新ラボ</span><span class="simulation" lang="en">PoC / Simulation Only</span></div>
+  </header>
+  <main class="shell">
+    <div class="hero">
+      <h1>SSL サーバー証明書更新</h1>
+      <p>ダミーファイルの受け渡しと SHA-256 の照合で、証明書更新の操作を検証できます。</p>
+      <p class="domain"><span>対象ドメイン</span> <code>example.test</code></p>
+    </div>
+    <nav class="site-grid" aria-label="スタブサイト">
+      <a class="card site-link" href="aws/">
+        <h2>クラウドインフラ管理</h2>
+        <p>CSR を生成してダウンロードし、発行された証明書の検証と反映をシミュレーションします。</p>
+        <span class="link-label">インフラ管理を開く <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card site-link" href="ca/">
+        <h2>証明書発行サービス</h2>
+        <p>CSR を登録し、発行されたサーバー証明書と中間 CA 証明書をダウンロードします。</p>
+        <span class="link-label">発行サービスを開く <span aria-hidden="true">→</span></span>
+      </a>
+    </nav>
+    <p class="note">スタブ間の受け渡しは、ファイルの選択またはテキストの貼り付けで行います。</p>
+  </main>
+</body>
+</html>
