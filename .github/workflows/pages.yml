@@ -33,7 +33,7 @@ jobs:
 
   ca-browser-test:
     needs: deploy
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 7
     permissions:
       contents: read
