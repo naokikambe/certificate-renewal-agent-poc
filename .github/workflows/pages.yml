@@ -30,3 +30,22 @@ jobs:
           path: docs
       - uses: actions/deploy-pages@v4
         id: deployment
+
+  ca-browser-test:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test CA dummy in Chromium
+        env:
+          POC_SITE_URL: https://naokikambe.github.io/certificate-renewal-agent-poc/
+          POC_AWS_CSR_BASE64: UE9DLU9OTFk6IE5PVCBBIFJFQUwgQ1NSCmV4YW1wbGUuaW52YWxpZAo=
+        run: |
+          npm install --prefix "$RUNNER_TEMP/poc-browser" --no-save --no-package-lock playwright@1.58.2
+          "$RUNNER_TEMP/poc-browser/node_modules/.bin/playwright" install chromium
+          NODE_PATH="$RUNNER_TEMP/poc-browser/node_modules" node tests/ca-browser.cjs

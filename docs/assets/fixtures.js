@@ -1,4 +1,15 @@
 const fixtures = {
+  awsCsr: {
+    file: "dummy.csr",
+    expectedText: "POC-ONLY: NOT A REAL CSR\nexample.invalid\n",
+    sha256: "5bbed40218f4ea8c3ac626bc6a01f12e64c2e05955dc8cd14f6db4ae450d0816",
+  },
+  awsServer: {
+    file: "dummy.crt",
+    id: "AWS-SERVER",
+    expectedText: "POC-ONLY: NOT A REAL CERTIFICATE\nexample.invalid\n",
+    sha256: "89a17e635335a7e1526cd7a6f41007986192ac068585b7080ed9ec451711c375",
+  },
   csr: {
     file: "server.csr",
     type: "CSR",
@@ -37,7 +48,7 @@ export async function inspectFixture(key, source) {
     return { ...expected, actualSha256: sha256, valid: false };
   }
 
-  const expectedText = [
+  const expectedText = expected.expectedText ?? [
     "PoC / Simulation Only",
     `TYPE=${expected.type}`,
     "DOMAIN=example.test",
